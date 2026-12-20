@@ -27,3 +27,11 @@ secrets*
 __pycache__/
 .pytest_cache/
 .ruff_cache/
+
+*.zip
+/index/
+/queries.json
+*.pth
+*.bin
+*.part
+*.log
