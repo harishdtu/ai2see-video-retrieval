@@ -1,0 +1,26 @@
+{
+  "mode": "baseline",
+  "startup_s": 22.462860799991176,
+  "queries": 24,
+  "warmup_passes": 1,
+  "measured_passes": 3,
+  "observations": 72,
+  "warmup_s": 6.341563499998301,
+  "warm_throughput_qps": 4.6756407668757225,
+  "measured_s": 15.398958899939316,
+  "index_bytes": 2975176,
+  "total_ms_p50_p95": [
+    209.08719999715686,
+    286.2071699993976
+  ],
+  "encode_ms_p50_p95": [
+    208.1493999939994,
+    285.1479750002909
+  ],
+  "other_ms_p50_p95": [
+    0.8971499992185272,
+    1.2208449952595402
+  ],
+  "cold_cli_s": 27.954,
+  "cold_peak_bytes": 1523535872
+}
