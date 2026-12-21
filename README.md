@@ -1,6 +1,8 @@
 # Semantic video retrieval with CLIP
 
-Search a local collection of MP4s by natural language. Each query returns the single highest-scoring sampled frame across all clips. See the [predictions](answers.json), [contact sheet](contact_sheet.jpg), [manual review](docs/STAGE1_REPORT.md) and [Stage 0 research](docs/RESEARCH.md).
+Search MP4s by natural language. Each query returns one frame from the entire collection. Stage 2 combines the original CLIP view with two overlapping views per frame.
+
+[13 answers](answers.json) · [Original queries](evidence/stage2/before_after_original.jpg) · [New queries](evidence/stage2/before_after_new.jpg) · [Stage 2 report](docs/STAGE2_REPORT.md) · [Per-query review](benchmarks/stage2/comparison.csv)
 
 ## Run on CPU
 
@@ -26,9 +28,9 @@ All input and output paths are configurable. Only indexing and sheet rendering r
 
 ```mermaid
 flowchart LR
-    V[Local video] --> F[Timestamped frames] --> I[Image encoder] --> X[Unit vectors with source and time]
+    V[Local video] --> F[Timestamped frames] --> I[CLIP center and two overlapping views] --> X[Unit vectors with source and time]
     Q[Text query] --> T[Text encoder] --> Y[Unit vector]
-    X --> S[Cosine ranking]
+    X --> S[Mean of center and best local cosine]
     Y --> S
     S --> R[Top frame per query]
 ```
@@ -37,27 +39,37 @@ OpenCV advances sequentially and materializes RGB images at the first frame on o
 
 [OpenAI CLIP](https://github.com/openai/CLIP) supplies the resize, center crop, normalization, tokenizer and pretrained encoders through the pinned openai-clip package. PyTorch runs inference on up to four CPU threads. Long prompts are truncated to CLIP's 77-token context. The versioned `frames.npz` stores normalized float32 vectors, IDs, times, model and weight identifiers, batch size and sampling rate.
 
-Search embeds up to 16 prompts per batch and computes all cosine scores by matrix multiplication. Higher scores mean closer alignment on a scale of −1 to 1. They are not probabilities. Exact ties select the first sorted filename and then the earliest sampled frame. Every query gets a winner, even if the event is absent. A still image cannot establish event order.
+Search embeds up to 16 prompts per batch and computes all cosine scores by matrix multiplication. The default score averages the original cosine and the maximum of two regional cosines. Higher values indicate closer alignment on a scale of −1 to 1. They are not probabilities. Exact ties select the first sorted filename and then the earliest sampled frame. Every query gets a winner, even if the event is absent. A still image cannot establish event order.
 
-## Reproduce the comparison
+## Stage 2 comparison
 
-Extract the authorized package under `data/` so it contains `videos/` and `queries.json`. Keep footage local. The [dataset credit](CREDIT.txt) covers the excerpts used to create the resized, labeled sheet.
+The default index adds regions in a second streaming pass. Each frame row owns two local vectors and two pixel rectangles. Use `--views global` for a smaller index. Search accepts `--mode global`, `--mode local` or `--mode fusion`. With no flag, a legacy index uses global scoring and a spatial index uses fusion. Requesting regions explicitly on a legacy index raises an error.
 
-```sh
+| Method | Original | New | Total supported | Index bytes | Warm p50 / p95 ms |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Global | 4/5 | 3/8 | 7/13 | 992,982 | 211.17 / 312.62 |
+| Local maximum | 4/5 | 4/8 | 8/13 | 2,975,176 | 225.45 / 442.70 |
+| Equal fusion | 4/5 | 5/8 | 9/13 | 2,975,176 | 247.80 / 455.38 |
+
+Manual review credits visible evidence only. Q10 remains ambiguous for global and fusion. Indexing took 215.703 s for global and approximately 373.965 s more to add regions in a separate process. See the [measurement protocol and limitations](docs/STAGE2_REPORT.md).
+
+### Reproduce on Windows
+
+Extract the first package under `data/` and the second under `data/stage2/`. Keep the [MEVA credit](CREDIT.txt) with the clips. After installation, run these commands from the repository root. Use a fresh output directory for each new collection.
+
+```powershell
+New-Item -ItemType Directory -Force data/all | Out-Null
+Copy-Item data/videos/*.mp4,data/stage2/videos/*.mp4 data/all
+python -c "import json,pathlib; p=pathlib.Path('data'); (p/'all.json').write_text(json.dumps(json.loads((p/'queries.json').read_text())+json.loads((p/'stage2/queries.json').read_text())))"
+python main.py index --videos data/all --out index
+python main.py search --index index --queries data/all.json --out answers.json
 python -m pytest -q
 ruff check .
-python benchmark.py
+ruff format --check .
 ```
 
-The benchmark writes both indexes and predictions under `artifacts/` and timings to [stage1.json](benchmarks/stage1.json). CI exercises the CLI with a synthetic encoder and generated MP4s. It needs neither weights nor private clips.
+For a separate timed rebuild of the three configurations, run `python benchmark_spatial.py`. This overwrites the Stage 2 benchmark predictions and metrics. Run `python compare.py` to render paired sheets from the reviewed predictions. The renderer checks the saved review against the answers. Re-review changed predictions before updating the CSV. The sheets contain resized, labeled excerpts.
 
-## Measured performance
+## Stage 1 archive
 
-Windows, Ryzen 5 3500U, two 60-second clips, OpenAI ViT-B/32 on CPU. Cold search includes startup and all five queries with cached weights. Warm percentiles cover 50 individual queries after two warm-up passes.
-
-| FPS | Frames | Index bytes | Build (s) | Cold (s) | Warm p50 / p95 (ms) | Visible evidence |
-| --- | ---: | ---: | ---: | ---: | ---: | ---: |
-| 1 | 120 | 249,942 | 92.886 | 30.825 | 256.84 / 336.24 | 4/5 |
-| 2 (default) | 240 | 497,622 | 131.173 | 30.097 | 255.21 / 327.13 | 4/5 |
-
-The default halves the sampling interval for short events at the cost of 38.287 extra indexing seconds here. The five examples show no gain in the manual count. Both rates returned a visible bus for Q05 despite the request for a pedestrian after its departure. These observations do not estimate unseen performance. At 2 FPS median text encoding took 254.85 ms and median ranking 0.318 ms.
+The [original checkpoint](https://github.com/harishdtu/ai2see-video-retrieval/tree/3b4fadca25fbec445fe79b5f9abbd6ed47a7f35f) preserves the five answers, [contact sheet](contact_sheet.jpg), [report](docs/STAGE1_REPORT.md), [research notes](docs/RESEARCH.md) and [measurements](benchmarks/stage1.json). Run `python benchmark.py` for the original two-video sampling comparison. CI uses synthetic clips and a substitute encoder without model downloads.

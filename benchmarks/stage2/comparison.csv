@@ -1,0 +1,14 @@
+id,baseline_video,baseline_time,baseline_score,baseline_verdict,local_video,local_time,local_score,local_verdict,fusion_video,fusion_time,fusion_score,fusion_verdict,change,reason
+Q01,V1,47.0,0.28875038027763367,supported,V1,46.5,0.29319748282432556,supported,V1,46.5,0.2898169159889221,supported,unchanged,Multiple bench rows remain visible indoors.
+Q02,V2,18.5,0.29434138536453247,supported,V2,17.0,0.2996087074279785,supported,V2,17.0,0.2936100363731384,supported,unchanged,Bus moves past parked cars at both times.
+Q03,V2,35.5,0.2926279604434967,supported,V2,31.5,0.3034795820713043,supported,V2,34.0,0.2913176715373993,supported,unchanged,Cyclist moves between parked cars at both times.
+Q04,V1,8.5,0.2687278687953949,supported,V1,27.5,0.2716452479362488,supported,V1,18.5,0.26553910970687866,supported,unchanged,Person seated on pink bench near rear window.
+Q05,V2,19.0,0.2220103144645691,miss,V2,21.0,0.24014945328235626,miss,V2,21.0,0.23027116060256958,miss,unchanged,Both predictions still contain the bus.
+Q06,V1,39.5,0.22613976895809174,supported,V1,40.5,0.2381901890039444,supported,V1,39.5,0.2277032732963562,supported,unchanged,Camouflage backpack clearly rests on a black bench.
+Q07,V2,55.0,0.2394993007183075,supported,V2,34.5,0.2351057231426239,supported,V2,24.5,0.23161473870277405,supported,unchanged,Hydrant visible above cars at far left even though baseline center crop excludes it.
+Q08,V4,11.5,0.2585694491863251,miss,V3,50.5,0.2676813304424286,supported,V3,47.0,0.2563784718513489,supported,improved,Hallway table replaced by silver dispensers beside gym bleachers.
+Q09,V4,21.0,0.28867051005363464,supported,V4,56.0,0.2869381904602051,supported,V4,21.0,0.28454524278640747,supported,unchanged,Same orange packets on table by lockers.
+Q10,V3,0.0,0.30837249755859375,ambiguous,V3,30.5,0.3084297776222229,miss,V3,11.0,0.3043235242366791,ambiguous,unchanged,Red top left of chairs but movement makes stationary standing uncertain. Local hit overlaps chair block horizontally.
+Q11,V1,4.0,0.27919209003448486,miss,V1,58.5,0.2963275611400604,miss,V1,57.5,0.28221428394317627,miss,unchanged,Both show the waiting area without the requested floor-bag interaction.
+Q12,V3,8.0,0.2821234464645386,miss,V3,6.5,0.30125561356544495,miss,V3,7.0,0.2906944155693054,miss,unchanged,Person near chairs rather than reaching at drinks table.
+Q13,V4,58.0,0.2943069338798523,miss,V4,59.5,0.28736382722854614,miss,V4,9.5,0.2848498821258545,supported,improved,"Already standing at 58 s versus rising from chair at 9.5 s, confirmed by adjacent frames."

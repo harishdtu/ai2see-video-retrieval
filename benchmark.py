@@ -14,9 +14,9 @@ import psutil
 from src.retrieval import MODEL, load, rank, read_queries
 
 
-def run(*args):
+def run(*args, script="main.py"):
     start = time.perf_counter()
-    child = subprocess.Popen([sys.executable, "main.py", *args])
+    child = subprocess.Popen([sys.executable, script, *args])
     peak = 0
     process = psutil.Process(child.pid)
     while child.poll() is None:
@@ -40,7 +40,15 @@ def measure():
     for fps in (2, 1):
         root = Path(f"artifacts/{fps}")
         seconds, peak = run(
-            "index", "--videos", "data/videos", "--out", root, "--fps", str(fps)
+            "index",
+            "--videos",
+            "data/videos",
+            "--out",
+            root,
+            "--fps",
+            str(fps),
+            "--views",
+            "global",
         )
         output = root / "answers.json"
         cold, search_peak = run(

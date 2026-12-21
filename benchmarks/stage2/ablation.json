@@ -1,0 +1,29 @@
+{
+  "baseline": {
+    "original_supported": 4,
+    "new_supported": 3,
+    "all_supported": 7,
+    "ambiguous": 1,
+    "misses": 5,
+    "corrected": 0,
+    "lost_support": 0
+  },
+  "local": {
+    "original_supported": 4,
+    "new_supported": 4,
+    "all_supported": 8,
+    "ambiguous": 0,
+    "misses": 5,
+    "corrected": 1,
+    "lost_support": 0
+  },
+  "fusion": {
+    "original_supported": 4,
+    "new_supported": 5,
+    "all_supported": 9,
+    "ambiguous": 1,
+    "misses": 3,
+    "corrected": 2,
+    "lost_support": 0
+  }
+}

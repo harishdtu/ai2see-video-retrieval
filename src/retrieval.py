@@ -122,9 +122,14 @@ def load(root, weights):
     return x, ids, times
 
 
-def rank(index, qs, text):
+def rank(index, qs, text, local=None, alpha=0.5):
     x, ids, times = index
-    scores = normalize(text) @ x.T
+    if local is None:
+        scores = normalize(text) @ x.T
+    else:
+        from .spatial import scores as spatial_scores
+
+        scores = spatial_scores(x, local, text, alpha)
     return [
         dict(
             id=q["id"],
