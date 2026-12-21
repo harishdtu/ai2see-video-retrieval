@@ -15,3 +15,9 @@ A finite nonempty index always has a highest score, even when the requested evid
 The global view may omit a small object or dilute it with background. A crop can restore detail but discard relationships. Taking a maximum over extra views gives more chances for a high accidental match. Thus the distribution of best regional scores differs from that of a single center view. A strict cutoff can remove low-scoring genuine hits. Increasing it trades recall for fewer false accepts, without guaranteeing better precision. Near-identical neighboring frames can make a genuine match's runner-up nearly as strong.
 
 Calibration chooses a policy on labeled examples. Evaluation measures the locked policy on different examples. Neither subset is big enough to establish a portable confidence threshold.
+
+## Lock before evaluation
+
+The accept-all endpoint is the minimum calibration value. Reject-all is just beyond the maximum. The absolute fit chose 0.23161473870277405 (all seven accepted). Two absent queries scored above the genuine hydrant. For the absent gym cyclist, the local maximum exceeded the global score by 0.02612. Test a second rule using negative absolute disagreement between the two views at the winning frame. Fit the same sweep and objective. The chosen minimum agreement is -0.020022913813591003. This rejects the gym cyclist and retains all five calibration positives. Shared mistakes may pass both views. A genuine peripheral object can also cause disagreement.
+
+Freeze both cutoffs here. Prefer agreement only if it raises held-out balanced accuracy over the absolute rule without reducing supported retrievals. Otherwise keep the simpler absolute policy. The holdout therefore informs model selection once, not threshold fitting or repeated iterations.
