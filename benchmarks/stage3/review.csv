@@ -1,0 +1,21 @@
+id,existence,support,observation
+Q01,PRESENT,yes,V1 rows of benches and waiting passengers
+Q02,PRESENT,yes,V2 white bus moves past parked cars
+Q03,PRESENT,yes,V2 rider moves between parked cars
+Q04,PRESENT,yes,V1 seated person on pink bench by window
+Q05,PRESENT,no,V2 pedestrian moves left at 54-56 s after both departures. Winner still contains bus
+Q06,PRESENT,yes,V1 camouflage bag on rear black bench
+Q07,PRESENT,yes,V2 hydrant at left grass edge above parked cars
+Q08,PRESENT,yes,V3 silver dispensers beside bleachers
+Q09,PRESENT,yes,V4 orange packets next to lockers
+Q10,PRESENT,ambiguous,V3 stationary red top left of chairs near 6-8 s. Winner appears in motion
+Q11,PRESENT,no,V4 bending over floor bag around 30 s. Winner shows waiting area
+Q12,PRESENT,no,V3 reach at drinks table near 45 s. Winner shows person by chairs
+Q13,PRESENT,yes,V4 seated at 9 s and upright at 10 s with rise at 9.5 s
+Q14,ABSENT,no,V3 gym has walkers and chairs. Rider seen only outdoors
+Q15,PRESENT,no,V1 slim sign on pale wall side at 18.5 s. Winner is locker corridor
+Q16,ABSENT,no,V2 passing bus is white with dark trim throughout passage
+Q17,PRESENT,yes,V1 pale bag beside seated person in light top
+Q18,ABSENT,no,V4 hallway and table review shows no bright yellow motorcycle helmet
+Q19,PRESENT,no,V4 reaching exchange at 51-52 s. At 21 s customer arms are down
+Q20,ABSENT,no,V1 pink bench area has no parked red bicycle throughout review
