@@ -4,6 +4,7 @@ from pathlib import Path
 
 from src.retrieval import build, load, rank, read_queries
 from src.spatial import extend, regions
+from src.rejection import CONFIG
 
 
 def main():
@@ -18,6 +19,7 @@ def main():
     search.add_argument("--index", type=Path, required=True)
     search.add_argument("--queries", type=Path, required=True)
     search.add_argument("--mode", choices=("global", "local", "fusion"))
+    search.add_argument("--rejection", choices=("off", "absolute", "agreement"))
     for command in (index, search):
         command.add_argument("--out", type=Path, required=True)
     args = parser.parse_args()
@@ -42,6 +44,10 @@ def main():
                 if args.mode == "global"
                 else regions(args.index, db[0], allow_legacy=args.mode is None)
             )
+            fused = local is not None and args.mode != "local"
+            if not fused and args.rejection not in (None, "off"):
+                parser.error("Rejection requires fused spatial scores")
+            policy = args.rejection or (CONFIG["default"] if fused else "off")
             answers = []
             for i in range(0, len(queries), 16):
                 group = queries[i : i + 16]
@@ -52,6 +58,7 @@ def main():
                         encoder.text(group),
                         local,
                         0 if args.mode == "local" else 0.5,
+                        rejection=policy,
                     )
                 )
             args.out.parent.mkdir(parents=True, exist_ok=True)

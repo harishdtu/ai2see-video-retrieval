@@ -1,0 +1,47 @@
+{
+  "cpu": "AMD64 Family 23 Model 24 Stepping 1, AuthenticAMD",
+  "device": "cpu",
+  "python": "3.10.11",
+  "index_bytes": 2975176,
+  "queries": 20,
+  "warmup_passes": 2,
+  "measured_passes": 10,
+  "extra_text_calls": 0,
+  "extra_matrix_products": 0,
+  "off": {
+    "cold_s": 28.519,
+    "peak_bytes": 1671368704,
+    "encode_ms_p50_p95": [
+      225.74015,
+      424.95174
+    ],
+    "rank_ms_p50_p95": [
+      0.8791,
+      1.19472
+    ],
+    "total_ms_p50_p95": [
+      226.53655,
+      426.05401
+    ]
+  },
+  "agreement": {
+    "cold_s": 35.495,
+    "peak_bytes": 1720078336,
+    "encode_ms_p50_p95": [
+      225.74015,
+      424.95174
+    ],
+    "rank_ms_p50_p95": [
+      0.87105,
+      1.31369
+    ],
+    "total_ms_p50_p95": [
+      226.6123,
+      425.88756
+    ]
+  },
+  "paired_rank_delta_ms_p50_p95": [
+    0.01065,
+    0.33696
+  ]
+}

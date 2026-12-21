@@ -36,6 +36,14 @@ def render(videos, queries, answers, out):
         if q["id"] != row["id"]:
             raise ValueError("Query order mismatch")
         y = 20 + 438 * i
+        if row["status"] == "NOT_FOUND":
+            draw.text(
+                (20, y + 34), f"{q['id']}   /   NOT_FOUND", font=title, fill="#ffb272"
+            )
+            draw.multiline_text(
+                (20, y + 100), textwrap.fill(q["text"], 76), font=body, fill="white"
+            )
+            continue
         t = row["time_s"]
         vid = row["video_id"]
         image = extract(paths[vid], t)

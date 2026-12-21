@@ -1,0 +1,21 @@
+id,existence,split,baseline_video,baseline_time,baseline_score,baseline_support,view_gap,status,video,time_s,score,reason,assessment,observation
+Q01,PRESENT,calibration,V1,46.5,0.2898169159889221,yes,0.006761133670806885,FOUND,V1,46.5,0.2898169159889221,,supported,V1 rows of benches and waiting passengers
+Q02,PRESENT,evaluation,V2,17.0,0.2936100363731384,yes,0.011997342109680176,FOUND,V2,17.0,0.2936100363731384,,supported,V2 white bus moves past parked cars
+Q03,PRESENT,evaluation,V2,34.0,0.2913176715373993,yes,0.010128140449523926,FOUND,V2,34.0,0.2913176715373993,,supported,V2 rider moves between parked cars
+Q04,PRESENT,calibration,V1,18.5,0.26553910970687866,yes,0.0008230507373809814,FOUND,V1,18.5,0.26553910970687866,,supported,V1 seated person on pink bench by window
+Q05,PRESENT,evaluation,V2,21.0,0.23027116060256958,no,0.019756600260734558,FOUND,V2,21.0,0.23027116060256958,,unsupported,V2 pedestrian moves left at 54-56 s after both departures. Winner still contains bus
+Q06,PRESENT,evaluation,V1,39.5,0.2277032732963562,yes,0.0031270235776901245,FOUND,V1,39.5,0.2277032732963562,,supported,V1 camouflage bag on rear black bench
+Q07,PRESENT,calibration,V2,24.5,0.23161473870277405,yes,0.0069649070501327515,FOUND,V2,24.5,0.23161473870277405,,supported,V2 hydrant at left grass edge above parked cars
+Q08,PRESENT,evaluation,V3,47.0,0.2563784718513489,yes,0.014155983924865723,FOUND,V3,47.0,0.2563784718513489,,supported,V3 silver dispensers beside bleachers
+Q09,PRESENT,evaluation,V4,21.0,0.28454524278640747,yes,0.008250623941421509,FOUND,V4,21.0,0.28454524278640747,,supported,V4 orange packets next to lockers
+Q10,PRESENT,calibration,V3,11.0,0.30432355403900146,ambiguous,0.0044404566287994385,FOUND,V3,11.0,0.30432355403900146,,ambiguous,V3 stationary red top left of chairs near 6-8 s. Winner appears in motion
+Q11,PRESENT,evaluation,V1,57.5,0.28221428394317627,no,0.014241307973861694,FOUND,V1,57.5,0.28221428394317627,,unsupported,V4 bending over floor bag around 30 s. Winner shows waiting area
+Q12,PRESENT,evaluation,V3,7.0,0.29069435596466064,no,0.018340736627578735,FOUND,V3,7.0,0.29069435596466064,,unsupported,V3 reach at drinks table near 45 s. Winner shows person by chairs
+Q13,PRESENT,evaluation,V4,9.5,0.28484979271888733,yes,0.005237400531768799,FOUND,V4,9.5,0.28484979271888733,,supported,V4 seated at 9 s and upright at 10 s with rise at 9.5 s
+Q14,ABSENT,calibration,V3,43.0,0.28732508420944214,no,0.026117175817489624,NOT_FOUND,,,,view gap exceeds limit,correct rejection,V3 gym has walkers and chairs. Rider seen only outdoors
+Q15,PRESENT,calibration,V4,7.0,0.2512034773826599,no,0.013928651809692383,FOUND,V4,7.0,0.2512034773826599,,unsupported,V1 slim sign on pale wall side at 18.5 s. Winner is locker corridor
+Q16,ABSENT,calibration,V2,21.0,0.27319127321243286,no,0.0024672746658325195,FOUND,V2,21.0,0.27319127321243286,,unsupported,V2 passing bus is white with dark trim throughout passage
+Q17,PRESENT,evaluation,V1,18.5,0.24276408553123474,yes,0.003235176205635071,FOUND,V1,18.5,0.24276408553123474,,supported,V1 pale bag beside seated person in light top
+Q18,ABSENT,evaluation,V4,59.0,0.3033115863800049,no,0.006488442420959473,FOUND,V4,59.0,0.3033115863800049,,unsupported,V4 hallway and table review shows no bright yellow motorcycle helmet
+Q19,PRESENT,evaluation,V4,21.0,0.23996730148792267,no,0.0023675262928009033,FOUND,V4,21.0,0.23996730148792267,,unsupported,V4 reaching exchange at 51-52 s. At 21 s customer arms are down
+Q20,ABSENT,evaluation,V1,22.5,0.24295422434806824,no,0.050948455929756165,NOT_FOUND,,,,view gap exceeds limit,correct rejection,V1 pink bench area has no parked red bicycle throughout review

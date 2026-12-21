@@ -69,6 +69,8 @@ def measure():
             query_file,
             "--mode",
             mode,
+            "--rejection",
+            "off",
             "--out",
             OUT / f"{name}_answers.json",
         )

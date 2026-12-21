@@ -68,9 +68,11 @@ def regions(root, x, allow_legacy=False):
         return local
 
 
-def scores(x, local, text, alpha):
+def scores(x, local, text, alpha, *, components=False):
     q = normalize(text)
     best = (q @ local.reshape(-1, x.shape[1]).T).reshape(len(q), len(x), 2).max(axis=2)
-    if alpha == 0:
+    if alpha == 0 and not components:
         return best
-    return alpha * (q @ x.T) + (1 - alpha) * best
+    center = q @ x.T
+    fused = alpha * center + (1 - alpha) * best
+    return (fused, center, best) if components else fused

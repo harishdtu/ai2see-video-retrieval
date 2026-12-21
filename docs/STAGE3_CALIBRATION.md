@@ -1,5 +1,7 @@
 # Open-set search and calibration
 
+Background reading includes [Radford et al. on CLIP training](https://proceedings.mlr.press/v139/radford21a.html) and [Guo et al. on probability calibration](https://proceedings.mlr.press/v70/guo17a.html). Here calibration means selecting an operating point. The pipeline does not estimate correctness probabilities.
+
 ## Before the sweep
 
 The [split](../benchmarks/stage3/calibration.json) takes every third prompt starting at the first through the first ten (scene, bench, small object, spatial relation), then the first three new prompts. This gives five present and two absent examples. The remaining 13 are held out from rejection fitting. Earlier stages already used their own prompts to assess retrieval. This is not a blind test of the underlying retriever.

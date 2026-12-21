@@ -1,5 +1,11 @@
 # Changelog
 
+## Stage 3
+
+- Added view-agreement rejection, a fused-score comparison and an opt-out for previous runs.
+- Preserved the frozen baseline for 20 prompts, split, review, calibration sweep and CPU measurements.
+- Updated the evidence renderer to handle rejected rows without a timestamp.
+
 ## Stage 2
 
 - Compared the frozen global model, local maximum and equal fusion on four videos and 13 prompts.

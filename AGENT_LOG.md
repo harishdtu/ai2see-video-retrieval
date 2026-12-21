@@ -13,3 +13,9 @@
 - I added two views per sample and a fixed equal-weight fusion. The benchmark compared all global vectors, IDs and timestamps with the frozen file and recalculated the 39 winners. Separate searches succeeded after the input directory was renamed. A default-mode rerun produced byte-identical fusion JSON.
 - The first pytest collection failed because the ignored frozen archive also contained a copy of the original tests. I scoped discovery to tests/ and reran the suite. All 19 cases passed, including a synthetic peripheral signal missed by center-only scoring and a local distractor reversed by context.
 - I inspected the transition around the Q13 prediction. The neighboring frames show seated, rising and upright phases. I retained the exact winner and credited the evidence without claiming the model reasons about motion.
+
+## Stage 3
+
+- Asked to save the previous results and separate query existence from evidence quality. I ran the unchanged Stage 2 CLI and reviewed the four videos. Q19 was a useful check. The reach is visible around 51.5 s even though the top frame at 21 s lacks it. It remains a present query with a retrieval error.
+- The fused-score cutoff could not reject either calibration negative while meeting the recall objective. I measured the view gap at the winner and froze both cutoffs before comparing held-out outcomes. The agreement rule retained all seven supported held-out frames and rejected one of two held-out absent prompts.
+- I found that the original sheet renderer accessed time_s unconditionally. I added a separate NOT_FOUND branch and checked the seven new evidence panels against the ranked candidates. The CLI now keeps rejected records to exactly two fields. Rejection-disabled inference reproduced the saved baseline with the video directory renamed.

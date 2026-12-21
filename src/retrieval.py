@@ -5,6 +5,7 @@ from pathlib import Path
 import cv2
 import numpy as np
 from PIL import Image
+from .rejection import decide
 
 MODEL = "ViT-B/32"
 VERSION = 1
@@ -122,21 +123,32 @@ def load(root, weights):
     return x, ids, times
 
 
-def rank(index, qs, text, local=None, alpha=0.5):
+def rank(index, qs, text, local=None, alpha=0.5, rejection="off"):
     x, ids, times = index
+    check = rejection == "agreement"
     if local is None:
+        if check:
+            raise ValueError("Agreement requires a spatial index")
         scores = normalize(text) @ x.T
     else:
         from .spatial import scores as spatial_scores
 
-        scores = spatial_scores(x, local, text, alpha)
-    return [
-        dict(
+        result = spatial_scores(x, local, text, alpha, components=check)
+        if check:
+            scores, center, best = result
+        else:
+            scores = result
+    answers = []
+    for i, (q, row, j) in enumerate(
+        zip(qs, scores, scores.argmax(axis=1), strict=True)
+    ):
+        hit = dict(
             id=q["id"],
             status="FOUND",
             video_id=str(ids[j]),
             time_s=float(times[j]),
             score=float(row[j]),
         )
-        for q, row, j in zip(qs, scores, scores.argmax(axis=1), strict=True)
-    ]
+        agreement = -abs(float(center[i, j]) - float(best[i, j])) if check else None
+        answers.append(decide(hit, rejection, agreement))
+    return answers
