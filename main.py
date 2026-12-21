@@ -2,7 +2,8 @@ import argparse
 import json
 from pathlib import Path
 
-from src.retrieval import build, load, rank, read_queries
+from src.retrieval import build, load, read_queries
+from src.search import Search
 from src.spatial import extend, regions
 from src.rejection import CONFIG
 
@@ -20,6 +21,11 @@ def main():
     search.add_argument("--queries", type=Path, required=True)
     search.add_argument("--mode", choices=("global", "local", "fusion"))
     search.add_argument("--rejection", choices=("off", "absolute", "agreement"))
+    search.add_argument(
+        "--temporal", choices=("off", "target", "ordered"), default="ordered"
+    )
+    search.add_argument("--no-cache", action="store_true")
+    search.add_argument("--diagnostics", type=Path)
     for command in (index, search):
         command.add_argument("--out", type=Path, required=True)
     args = parser.parse_args()
@@ -48,18 +54,20 @@ def main():
             if not fused and args.rejection not in (None, "off"):
                 parser.error("Rejection requires fused spatial scores")
             policy = args.rejection or (CONFIG["default"] if fused else "off")
-            answers = []
-            for i in range(0, len(queries), 16):
-                group = queries[i : i + 16]
-                answers.extend(
-                    rank(
-                        db,
-                        group,
-                        encoder.text(group),
-                        local,
-                        0 if args.mode == "local" else 0.5,
-                        rejection=policy,
-                    )
+            engine = Search(
+                encoder,
+                db,
+                local,
+                policy,
+                args.temporal,
+                0 if args.no_cache else 128,
+                0 if args.mode == "local" else 0.5,
+            )
+            answers, details = engine.search(queries)
+            if args.diagnostics:
+                args.diagnostics.parent.mkdir(parents=True, exist_ok=True)
+                args.diagnostics.write_text(
+                    json.dumps(details, indent=2) + "\n", encoding="utf-8"
                 )
             args.out.parent.mkdir(parents=True, exist_ok=True)
             args.out.write_text(

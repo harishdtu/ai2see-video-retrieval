@@ -34,7 +34,16 @@ def main():
         target = Path("artifacts") / f"stage3_{mode}.json"
         args = ["--rejection", "off"] if mode == "off" else []
         cold, peak = run(
-            "search", "--index", INDEX, "--queries", QUERIES, "--out", target, *args
+            "search",
+            "--index",
+            INDEX,
+            "--queries",
+            QUERIES,
+            "--out",
+            target,
+            "--temporal",
+            "off",
+            *args,
         )
         baseline = json.loads((OUT / "baseline_answers.json").read_text())
         predictions = json.loads(target.read_text())

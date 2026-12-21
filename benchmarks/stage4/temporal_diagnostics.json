@@ -1,0 +1,101 @@
+{
+  "Q05": {
+    "target": "a pedestrian walking left across the foreground",
+    "relation": "after",
+    "departure": true,
+    "contexts": [
+      {
+        "text": "the bus",
+        "video_id": "V2",
+        "time_s": 17.0,
+        "score": 0.2605343163013458,
+        "at_target": 0.2179601788520813
+      },
+      {
+        "text": "bicycle",
+        "video_id": "V2",
+        "time_s": 34.0,
+        "score": 0.23762857913970947,
+        "at_target": 0.20196862518787384
+      }
+    ],
+    "candidate": {
+      "id": "Q05",
+      "status": "FOUND",
+      "video_id": "V2",
+      "time_s": 52.0,
+      "score": 0.23571552336215973
+    },
+    "agreement": -0.0031395256519317627,
+    "sequence_score": 0.2390570044517517
+  },
+  "Q22": {
+    "target": "the bus crossing in front of the orange lift",
+    "relation": "before",
+    "departure": false,
+    "contexts": [
+      {
+        "text": "the cyclist appears",
+        "video_id": "V2",
+        "time_s": 34.0,
+        "score": 0.2673334777355194,
+        "at_target": 0.21322616934776306
+      }
+    ],
+    "candidate": {
+      "id": "Q22",
+      "status": "FOUND",
+      "video_id": "V2",
+      "time_s": 18.0,
+      "score": 0.2611740827560425
+    },
+    "agreement": -0.004604220390319824,
+    "sequence_score": 0.2627139315009117
+  },
+  "Q23": {
+    "target": "the customer upright again with the bag on their shoulder at the snack table",
+    "relation": "after",
+    "departure": false,
+    "contexts": [
+      {
+        "text": "bending down over a black bag at the snack table",
+        "video_id": "V4",
+        "time_s": 0.5,
+        "score": 0.23531842231750488,
+        "at_target": 0.23417940735816956
+      }
+    ],
+    "candidate": {
+      "id": "Q23",
+      "status": "FOUND",
+      "video_id": "V4",
+      "time_s": 7.5,
+      "score": 0.23597827553749084
+    },
+    "agreement": -0.012343481183052063,
+    "sequence_score": 0.23581331223249435
+  },
+  "Q24": {
+    "target": "the dark-clothed person walking left across the open gym floor toward the drinks table",
+    "relation": "after",
+    "departure": false,
+    "contexts": [
+      {
+        "text": "someone in light blue has arrived at the drinks table",
+        "video_id": "V3",
+        "time_s": 53.0,
+        "score": 0.20179066061973572,
+        "at_target": 0.19870273768901825
+      }
+    ],
+    "candidate": {
+      "id": "Q24",
+      "status": "FOUND",
+      "video_id": "V3",
+      "time_s": 53.5,
+      "score": 0.3134315609931946
+    },
+    "agreement": -0.01676151156425476,
+    "sequence_score": 0.28552133589982986
+  }
+}

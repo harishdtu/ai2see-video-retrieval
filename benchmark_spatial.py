@@ -71,6 +71,8 @@ def measure():
             mode,
             "--rejection",
             "off",
+            "--temporal",
+            "off",
             "--out",
             OUT / f"{name}_answers.json",
         )

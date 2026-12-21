@@ -1,8 +1,8 @@
 # Semantic video retrieval with CLIP
 
-Search a local MP4 collection by natural language. Stage 3 returns the highest-ranked frame or `NOT_FOUND` when the global and regional scores disagree too strongly.
+Search an MP4 collection for a described moment. The CLI returns a video ID, target timestamp and score, or `NOT_FOUND`. It can require a second event in the same clip before accepting the target.
 
-[20 answers](answers.json) · [New evidence](evidence/stage3/new_queries.jpg) · [Stage 3 report](docs/STAGE3_REPORT.md) · [Calibration](docs/STAGE3_CALIBRATION.md) · [Comparison](benchmarks/stage3/comparison.csv)
+[All 24 answers](answers.json) · [Final report](docs/STAGE4_REPORT.md) · [Per-query comparison](benchmarks/stage4/comparison.csv) · [Measurements](benchmarks/stage4/final_metrics.json) · [AI log](AGENT_LOG.md)
 
 ## Run on CPU
 
@@ -29,10 +29,10 @@ All input and output paths are configurable. Only indexing and sheet rendering r
 ```mermaid
 flowchart LR
     V[Local video] --> F[Timestamped frames] --> I[CLIP center and two overlapping views] --> X[Unit vectors with source and time]
-    Q[Text query] --> T[Text encoder] --> Y[Unit vector]
+    Q[Text query] --> P[Parse event phrases] --> T[Text feature cache and encoder] --> Y[Unit vectors]
     X --> S[Mean of center and best local cosine]
     Y --> S
-    S --> R[Check view agreement at top frame] --> A[FOUND or NOT_FOUND]
+    S --> R[Check view agreement] --> J[Same-video ordering when requested] --> A[FOUND or NOT_FOUND]
 ```
 
 OpenCV advances sequentially and materializes RGB images at the first frame on or after each sampling boundary. The default is `--fps 2 --batch 4`. Each filename stem becomes the video ID. Timestamps are MP4 presentation times in seconds. Clips need increasing timestamps and reliable frame counts.
@@ -41,60 +41,50 @@ OpenCV advances sequentially and materializes RGB images at the first frame on o
 
 Search embeds up to 16 prompts per batch and computes all cosine scores by matrix multiplication. The default score averages the original cosine and the maximum of two regional cosines. Higher values indicate closer alignment on a scale of −1 to 1. They are not probabilities. Exact ties select the first sorted filename and then the earliest sampled frame. Ranking always yields a candidate, even if the event is absent. A still image cannot establish event order.
 
-## Stage 3 reproduction
+## Stage 4 reproduction
 
-The default spatial search rejects when the absolute difference between the winner's center and maximum regional cosine exceeds 0.020022913813591003. The [configuration](configs/rejection.json) stores the negative gap cutoff. A rejected result has only `id` and `status`. Use `--rejection off` to reproduce Stage 2 or `--rejection absolute` to test the fused-score cutoff. Single-view modes and legacy indexes default to rejection off.
-
-The agreement rule rejected two of four reviewed absent requests and retained all 16 present requests. Only 10 of those returned frames clearly supported the prompt. Five were wrong and one was ambiguous. Warm median latency was 226.61 ms against 226.54 ms with rejection off. These are small-sample observations.
-
-Extract packages under `data/`, `data/stage2/` and `data/stage3/`. Run the Stage 2 copy and query merge commands below to create `data/all/` and `data/all.json`. Then run the following from the repository root. Skip indexing if the verified Stage 2 spatial index is already at `data/spatial`.
-
-```powershell
-python -c "import json,pathlib; p=pathlib.Path('data'); (p/'twenty.json').write_text(json.dumps(json.loads((p/'all.json').read_text())+json.loads((p/'stage3/queries.json').read_text())))"
-python main.py index --videos data/all --out data/spatial
-python main.py search --index data/spatial --queries data/twenty.json --out answers.json
-python main.py search --index data/spatial --queries data/twenty.json --rejection off --out artifacts/baseline.json
-python main.py search --index data/spatial --queries data/twenty.json --rejection absolute --out artifacts/absolute.json
-python diagnose.py
-python evaluate_rejection.py
-python benchmark_rejection.py
-python review_rejection.py
-```
-
-The analysis commands regenerate diagnostics, thresholds, performance measurements and paired review against the committed baseline and manual labels. They assume the official query order and the same source clips. The evaluation script does not alter production settings. Only the evidence renderer needs video after indexing. The published images use labeled, resized MEVA excerpts under the [dataset credit](CREDIT.txt).
-
-## Stage 2 comparison
-
-[Stage 2 snapshot](https://github.com/harishdtu/ai2see-video-retrieval/tree/cb63aa3b9e709ee42d50324541866fee78c0a132) · [Original queries](evidence/stage2/before_after_original.jpg) · [New queries](evidence/stage2/before_after_new.jpg) · [Report](docs/STAGE2_REPORT.md)
-
-
-The default index adds regions in a second streaming pass. Each frame row owns two local vectors and two pixel rectangles. Use `--views global` for a smaller index. Search accepts `--mode global`, `--mode local` or `--mode fusion`. With no flag, a legacy index uses global scoring and a spatial index uses fusion. Requesting regions explicitly on a legacy index raises an error.
-
-| Method | Original | New | Total supported | Index bytes | Warm p50 / p95 ms |
-| --- | ---: | ---: | ---: | ---: | ---: |
-| Global | 4/5 | 3/8 | 7/13 | 992,982 | 211.17 / 312.62 |
-| Local maximum | 4/5 | 4/8 | 8/13 | 2,975,176 | 225.45 / 442.70 |
-| Equal fusion | 4/5 | 5/8 | 9/13 | 2,975,176 | 247.80 / 455.38 |
-
-Manual review credits visible evidence only. Q10 remains ambiguous for global and fusion. Indexing took 215.703 s for global and approximately 373.965 s more to add regions in a separate process. See the [measurement protocol and limitations](docs/STAGE2_REPORT.md).
-
-### Reproduce on Windows
-
-Extract the first package under `data/` and the second under `data/stage2/`. Keep the [MEVA credit](CREDIT.txt) with the clips. After installation, run these commands from the repository root. Use a fresh output directory for each new collection.
+Extract the authorized Stage 1, 2 and 4 packages under `data/`, `data/stage2/` and `data/stage4/`. Use an empty `data/all/` for the four videos. Keep the [MEVA attribution](CREDIT.txt) with them. The Stage 4 file already contains all 24 prompts. The CLI accepts other paths and prompts without code changes.
 
 ```powershell
 New-Item -ItemType Directory -Force data/all | Out-Null
 Copy-Item data/videos/*.mp4,data/stage2/videos/*.mp4 data/all
-python -c "import json,pathlib; p=pathlib.Path('data'); (p/'all.json').write_text(json.dumps(json.loads((p/'queries.json').read_text())+json.loads((p/'stage2/queries.json').read_text())))"
-python main.py index --videos data/all --out index
-python main.py search --index index --queries data/all.json --rejection off --out artifacts/stage2.json
+python main.py index --videos data/all --out data/spatial
+python main.py search --index data/spatial --queries data/stage4/all_public.json --out answers.json --diagnostics artifacts/sequence.json
 python -m pytest -q
 ruff check .
 ruff format --check .
 ```
 
-For a separate timed rebuild of the three configurations, run `python benchmark_spatial.py`. This overwrites the Stage 2 benchmark predictions and metrics. Run `python compare.py` to render paired sheets from the reviewed predictions. The renderer checks the saved review against the answers. Re-review changed predictions before updating the CSV. The sheets contain resized, labeled excerpts.
+Skip the build if the same Stage 2 spatial index is available. To rerun the comparisons, use the commands below. Benchmark runs overwrite measurements in the specified results directory. The committed manual review applies to the published predictions. Recheck any changed winners.
 
-## Stage 1 archive
+```powershell
+python main.py search --index data/spatial --queries data/stage4/all_public.json --temporal target --no-cache --out artifacts/target.json
+python benchmark_final.py
+```
 
-The [original checkpoint](https://github.com/harishdtu/ai2see-video-retrieval/tree/3b4fadca25fbec445fe79b5f9abbd6ed47a7f35f) preserves the five answers, [contact sheet](contact_sheet.jpg), [report](docs/STAGE1_REPORT.md), [research notes](docs/RESEARCH.md) and [measurements](benchmarks/stage1.json). Run `python benchmark.py` for the original two-video sampling comparison. CI uses synthetic clips and a substitute encoder without model downloads.
+The benchmark runs the original whole-prompt path (`--temporal off`), ordered search without the cache (`--no-cache`) and the default ordered search. The original Stage 3 measurement was taken at [the frozen checkpoint](https://github.com/harishdtu/ai2see-video-retrieval/tree/bc307bd1ac5188381bd4e636555ad499762b54b6) before edits. The wrapper verifies single versus batch status, timestamp, video and scores to absolute tolerance 1e-5. For each mode, repeat 0 is warm-up. Repeats 1–3 in [the sample files](benchmarks/stage4/) contain 72 timed individual calls. Timings include text extraction or lookup, ranking, rejection and sequence checks.
+
+| Mode | Warm median | Warm p95 | Supported positives | Correct rejections |
+| --- | ---: | ---: | ---: | ---: |
+| Stage 3 | 209.09 ms | 286.21 ms | 13/20 | 2/4 |
+| Ordered without cache | 223.03 ms | 432.58 ms | 14/20 | 2/4 |
+| Ordered, repeated prompts | 0.59 ms | 12.82 ms | 14/20 | 2/4 |
+
+### What the timings mean
+
+The cache belongs to a resident `src.search.Search` instance. It holds at most 128 raw text feature vectors keyed by model ID, weight digest and exact trimmed phrase. A weight change causes a miss. A new process starts empty. Each call recomputes similarities, rejection and event ordering. The first pass of single requests took 211.09 ms median with caching enabled. The warm repeat times do not predict new-query latency. For a persistent Python caller, construct `Search` as in `profile_search.py` and reuse it across calls.
+
+### Interpretation and limitations
+
+The parser supports one before/after link, leading context clauses with commas, followed by, and then, and once. `--temporal target` discards the context. Ordered search scans each clip in timestamp order and uses the best qualifying earlier or later context. The returned event score is 75% target cosine fusion and 25% mean context peak. Explicit departures also need a score decline. Unsupported syntax falls back to ordinary retrieval. Legacy global-only indexes and single-view modes skip sequence matching and default to rejection off.
+
+The default view-gap cutoff is in [the Stage 3 configuration](configs/rejection.json). It applies to the target's visual scores before a temporal join. Set `--rejection off` to disable this check. Temporal evidence constraints still apply. False context peaks, small objects, identity changes and action direction remain failure modes. Public prompt results are manual observations. See [two timestamped failures](docs/STAGE4_REPORT.md).
+
+## Previous checkpoints
+
+| Checkpoint | Evidence |
+| --- | --- |
+| Research | [CLIP notes](docs/RESEARCH.md) |
+| Global retrieval | [Report](docs/STAGE1_REPORT.md) · [Sampling benchmark](benchmarks/stage1.json) · [Five frames](contact_sheet.jpg) |
+| Spatial retrieval | [Report](docs/STAGE2_REPORT.md) · [Ablation](benchmarks/stage2/ablation.json) · [13 answers](benchmarks/stage2/improved_answers.json) |
+| Open-set rejection | [Report](docs/STAGE3_REPORT.md) · [Calibration](docs/STAGE3_CALIBRATION.md) · [20 answers](benchmarks/stage3/improved_answers.json) |

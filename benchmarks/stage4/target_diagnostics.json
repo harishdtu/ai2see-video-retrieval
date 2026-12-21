@@ -1,0 +1,62 @@
+{
+  "Q05": {
+    "target": "a pedestrian walking left across the foreground",
+    "relation": "after",
+    "departure": true,
+    "contexts": [],
+    "candidate": {
+      "id": "Q05",
+      "status": "FOUND",
+      "video_id": "V4",
+      "time_s": 31.0,
+      "score": 0.2358528971672058
+    },
+    "agreement": -0.008235350251197815,
+    "sequence_score": 0.2358528971672058
+  },
+  "Q22": {
+    "target": "the bus crossing in front of the orange lift",
+    "relation": "before",
+    "departure": false,
+    "contexts": [],
+    "candidate": {
+      "id": "Q22",
+      "status": "FOUND",
+      "video_id": "V2",
+      "time_s": 18.0,
+      "score": 0.26117411255836487
+    },
+    "agreement": -0.004604220390319824,
+    "sequence_score": 0.26117411255836487
+  },
+  "Q23": {
+    "target": "the customer upright again with the bag on their shoulder at the snack table",
+    "relation": "after",
+    "departure": false,
+    "contexts": [],
+    "candidate": {
+      "id": "Q23",
+      "status": "FOUND",
+      "video_id": "V4",
+      "time_s": 7.5,
+      "score": 0.23597830533981323
+    },
+    "agreement": -0.012343451380729675,
+    "sequence_score": 0.23597830533981323
+  },
+  "Q24": {
+    "target": "the dark-clothed person walking left across the open gym floor toward the drinks table",
+    "relation": "after",
+    "departure": false,
+    "contexts": [],
+    "candidate": {
+      "id": "Q24",
+      "status": "FOUND",
+      "video_id": "V3",
+      "time_s": 53.5,
+      "score": 0.3134314715862274
+    },
+    "agreement": -0.016761422157287598,
+    "sequence_score": 0.3134314715862274
+  }
+}

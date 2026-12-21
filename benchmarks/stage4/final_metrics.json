@@ -1,0 +1,156 @@
+{
+  "baseline": {
+    "mode": "baseline",
+    "startup_s": 22.462860799991176,
+    "queries": 24,
+    "warmup_passes": 1,
+    "measured_passes": 3,
+    "observations": 72,
+    "warmup_s": 6.341563499998301,
+    "warm_throughput_qps": 4.6756407668757225,
+    "measured_s": 15.398958899939316,
+    "index_bytes": 2975176,
+    "total_ms_p50_p95": [
+      209.08719999715686,
+      286.2071699993976
+    ],
+    "encode_ms_p50_p95": [
+      208.1493999939994,
+      285.1479750002909
+    ],
+    "other_ms_p50_p95": [
+      0.8971499992185272,
+      1.2208449952595402
+    ],
+    "cold_cli_s": 27.954,
+    "cold_peak_bytes": 1523535872
+  },
+  "temporal": {
+    "mode": "temporal",
+    "startup_s": 17.65858620000654,
+    "queries": 24,
+    "warmup_passes": 1,
+    "measured_passes": 3,
+    "observations": 72,
+    "first_pass_ms_p50_p95": [
+      227.79095000441885,
+      581.2478000043484
+    ],
+    "warmup_s": 7.124506400024984,
+    "warm_throughput_qps": 3.8009800911621947,
+    "measured_s": 18.942482800004655,
+    "index_bytes": 2975176,
+    "total_ms_p50_p95": [
+      223.03195000131382,
+      432.5783150008647
+    ],
+    "encode_ms_p50_p95": [
+      221.8760499963537,
+      422.54901500127744
+    ],
+    "other_ms_p50_p95": [
+      1.2094499979866669,
+      19.69293499350897
+    ],
+    "cold_cli_s": 25.108,
+    "cold_peak_bytes": 1721032704,
+    "encoder_calls_by_pass": [
+      24,
+      24,
+      24,
+      24
+    ],
+    "parse_ms_p50_p95": [
+      0.08164999599102885,
+      0.19356000047991986
+    ],
+    "feature_ms_p50_p95": [
+      222.01909999421332,
+      422.7042850034195
+    ],
+    "rank_verify_ms_p50_p95": [
+      0.9859499987214804,
+      19.325659998867195
+    ]
+  },
+  "optimized": {
+    "mode": "optimized",
+    "startup_s": 20.696338899986586,
+    "queries": 24,
+    "warmup_passes": 1,
+    "measured_passes": 3,
+    "observations": 72,
+    "first_pass_ms_p50_p95": [
+      211.08985001046676,
+      427.8763300048013
+    ],
+    "warmup_s": 6.10549260006519,
+    "warm_throughput_qps": 398.8966076918137,
+    "measured_s": 0.18049789998622146,
+    "index_bytes": 2975176,
+    "total_ms_p50_p95": [
+      0.592500000493601,
+      12.819184998807032
+    ],
+    "encode_ms_p50_p95": [
+      0.0,
+      0.0
+    ],
+    "other_ms_p50_p95": [
+      0.592500000493601,
+      12.819184998807032
+    ],
+    "cold_cli_s": 25.424,
+    "cold_peak_bytes": 1721839616,
+    "encoder_calls_by_pass": [
+      24,
+      0,
+      0,
+      0
+    ],
+    "parse_ms_p50_p95": [
+      0.051099996198900044,
+      0.12665500544244424
+    ],
+    "feature_ms_p50_p95": [
+      0.043000000005122274,
+      0.05648999358527362
+    ],
+    "rank_verify_ms_p50_p95": [
+      0.4846500014537014,
+      12.632374999520835
+    ]
+  },
+  "inherited_index": {
+    "model": "ViT-B/32",
+    "weights_sha256": "40d365715913c9da98579312b702a82c18be219cc2a73407c4526f58eba950af",
+    "device": "cpu",
+    "fps": 2.0,
+    "batch": 4,
+    "videos": 4,
+    "frames": 480,
+    "dimensions": 512,
+    "global_embeddings": 480,
+    "spatial_embeddings": 960,
+    "two_pass_total_s": 589.668,
+    "index_bytes": 2975176,
+    "dependencies": {
+      "numpy": "2.1.3",
+      "opencv-contrib-python": "4.13.0.92",
+      "pillow": "12.2.0",
+      "torch": "2.6.0",
+      "torchvision": "0.21.0",
+      "openai-clip": "1.0.1",
+      "psutil": "7.0.0",
+      "pytest": "8.3.3",
+      "ruff": "0.11.12",
+      "setuptools": "65.5.0",
+      "ftfy": "6.3.1"
+    },
+    "python": "3.10.11",
+    "platform": "Windows",
+    "cpu": "AMD64 Family 23 Model 24 Stepping 1, AuthenticAMD"
+  },
+  "identical_cli_answers": true,
+  "warm_median_speedup": 376.42523175613496
+}

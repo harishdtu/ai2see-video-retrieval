@@ -1,5 +1,11 @@
 # Changelog
 
+## Stage 4
+
+- Added event parsing, strict same-video ordering, departure checks and optional diagnostics.
+- Added a bounded text feature cache, single-query timing samples and uncached controls.
+- Reviewed all 24 prompts. Ordered retrieval recovered the later pedestrian and still missed the bag transition.
+
 ## Stage 3
 
 - Added view-agreement rejection, a fused-score comparison and an opt-out for previous runs.
